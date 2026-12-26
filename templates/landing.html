@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TestTrack</title>
+    
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://getbootstrap.com/docs/5.3/assets/css/docs.css" rel="stylesheet">
+   <script  src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<link href="../static/css/style.css" rel="stylesheet">
+  </head>
+<body class="d-flex flex-column min-vh-100" >
+    <div class="container-fluid ">
+        <div class="container">
+          <nav class="navbar  navbar-expand-md bg-body-tertiary" >
+     <div class="container-fluid" bis_skin_checked="1">
+       <div class="navbar-logo"><a class="navbar-brand" href="{{url_for('auth.index')}}" >TestTrack</a></div> 
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent" bis_skin_checked="1">
+          <ul class="navbar-nav me-auto mb-2 mb-md-0 text-center">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="{{url_for('auth.index')}}" >Home</a>
+            </li>
+                      
+          </ul>
+          
+            <form class="text-center">         
+            <a href="{{url_for('auth.login')}}" method="POST" class="login btn btn-primary " type="submit" value="Login">Login</a>
+          </form>
+          </div>
+        </div>
+    </nav> 
+
+            <div class=" row middle-region py-3 align-items-center text-md-start text-center">
+                <div class="col-md-6 col-12  py-4 part-1  ">
+<div class><p class="fs-2 fw-bold">TestTrack</p>
+            <p class="fs-4">Best Examination managing Application</p></div>
+<a type="button" href="{{url_for('auth.login')}}" method="POST" class="btn btn-primary">Login</a>
+            </div>
+            <div class="col-md-6 col-12 p-md-4 p-5 part-2 ">
+<img class="img-fluid" src="../static/images/landing_img.jpg">
+            </div>
+      
+        </div>
+
+    </div>
+    
+    </div>
+                <footer class=" mt-auto text-center bg-secondary p-3  ">
+    <p class="mb-0 fs-6">&copy; 2026 TestTrack — Exam Management Application</p>
+  </footer>
+</body>
+</html>

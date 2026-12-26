@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Examination Slots</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://getbootstrap.com/docs/5.3/assets/css/docs.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+  
+</head>
+<body>
+  <div class="container-fluid">
+    <div class="container-xl">
+      <nav class="navbar navbar-expand-md bg-body-tertiary px-3">
+  <div class="navbar-logo">
+    <a class="navbar-brand" href="{{ url_for('student.student_dashboard', username=curr_student.username) }}">TestTrack</a>
+  </div>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="mainNav">
+    <ul class="navbar-nav me-lg-auto mb-2 mb-md-0 text-center d-flex">
+      <li class="nav-item"><a class="nav-link" href="{{ url_for('student.student_dashboard', username=curr_student.username) }}">Dashboard</a></li>
+      <li class="nav-item"><a class="nav-link" href="{{ url_for('student.student_examinations', username=curr_student.username) }}">Examinations</a></li>
+      <li class="nav-item"><a class="nav-link" href="{{ url_for('student.student_bookings', username=curr_student.username) }}">Bookings</a></li>
+      <li class="nav-item"><a class="nav-link" href="{{ url_for('student.student_scorecard', username=curr_student.username) }}">Scorecard</a></li>
+      <li class="nav-item"><a class="nav-link" href="{{ url_for('student.student_profile', username=curr_student.username) }}">Profile</a></li>
+    </ul>
+    <ul class="navbar-nav ms-md-auto">
+      <li class="nav-item text-center">
+        <a class="nav-logout-btn py-md-2 px-md-3 p-1" href="{{ url_for('auth.index') }}">Logout</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+      
+<div class="content p-1 p-md-2">
+  <div class="intro p-3 d-flex flex-row flex-sm-row justify-content-sm-between align-items-center mb-3">
+    <div class="d-flex flex-column"><h4 class="fs-4 text-center mb-2">{{ exam.exam_name }}</h4><p class="fs-6 text-center mb-1">{{ exam.course.course_name if exam.course else 'Course' }}</p></div>
+    <div><a class="student_slot me-2" href="{{ url_for('student.student_examinations', username=curr_student.username) }}">Back To Published Exams →</a></div>
+  </div>
+  <div class="exam-intro mb-3 p-4"><div class="row g-4 row-cols-md-2 row-cols-1 text-start">
+    <div class="col"><span class="exam-details fw-medium ms-1 fs-6">Exam Type</span><span class="ms-3 fw-normal">{{ exam.exam_type }}</span></div>
+    <div class="col"><span class="exam-details fw-medium ms-1 fs-6">Duration</span><span class="ms-3 fw-normal">{{ exam.duration }} minutes</span></div>
+    <div class="col"><span class="exam-details fw-medium ms-1 fs-6">Maximum Marks</span><span class="ms-3 fw-normal">{{ exam.max_marks }}</span></div>
+    <div class="col"><span class="exam-details fw-medium ms-1 fs-6">Booking Deadline</span><span class="ms-3 fw-normal">{{ exam.sb_end_date.strftime('%d-%m-%Y') }}</span></div>
+  </div></div>
+  <div class="course-list p-3"><div class="mb-4"><h6 class="fs-5">Examination Slots</h6></div>
+    <div class="row mt-5 mb-3"><div class="col-12"><div class="table-card px-3"><div class="table-responsive">
+      <table class="table"><thead><tr><th>Slot Id</th><th>Examiner</th><th>Date</th><th>Start Time</th><th>End Time</th><th>Seats Booked</th><th>Action</th></tr></thead>
+      <tbody>
+      {% for slot in slots %}
+        <tr><td>{{ slot.slot_id }}</td><td>{{ slot.examiner.full_name if slot.examiner else '-' }}</td><td>{{ slot.exam_date.strftime('%d-%m-%Y') }}</td><td>{{ slot.start_time }}</td><td>{{ slot.end_time }}</td><td>{{ slot.bookings|selectattr('status', 'ne', 'Cancelled')|list|length }} / {{ slot.max_capacity }}</td>
+          <td><form method="POST" action="{{ url_for('student.student_book_exam', username=curr_student.username, slot_id=slot.slot_id) }}"><button class="btn btn-outline-success px-4 rounded" type="submit">Book Slot</button></form></td></tr>
+      {% else %}<tr><td colspan="7" class="text-center py-4">No available slots for this examination</td></tr>{% endfor %}
+      </tbody></table>
+    </div></div></div></div>
+  </div>
+</div>
+    </div>
+  </div>
+  <footer class="mt-auto text-center bg-secondary p-3">
+    <p class="mb-0 fs-6">&copy; 2026 TestTrack — Exam Management Application</p>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

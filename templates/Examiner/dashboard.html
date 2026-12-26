@@ -1,0 +1,291 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>admin dashboard</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://getbootstrap.com/docs/5.3/assets/css/docs.css" rel="stylesheet">
+  <link href="{{url_for('static',filename='/css/style.css')}}" rel="stylesheet">
+</head>
+
+<body>
+  <div class="container-fluid ">
+    <div class="container-xl ">
+      <nav class="navbar navbar-expand-md bg-body-tertiary px-3 ">
+
+        <div class="navbar-logo "><a class="navbar-brand" href="{{url_for('examiner.examiner_dashboard',username=curr_examiner.username)}}" method="GET">TestTrack</a></div>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse " id="mainNav">
+          <ul class="navbar-nav me-lg-auto   mb-2 mb-md-0 text-center d-flex  ">
+
+          <li class="nav-item "><a class="nav-link" href="{{url_for('examiner.examiner_dashboard',username=curr_examiner.username)}}">Dashboard</a></li>         
+          <li class="nav-item "><a class="nav-link" href="{{url_for('examiner.add_exam_slot',username=curr_examiner.username)}}">Examinations</a></li> 
+          <li class="nav-item "><a class="nav-link" href="{{url_for('examiner.slots',username=curr_examiner.username)}}">Slots</a></li>
+          <li class="nav-item "><a class="nav-link" href="{{url_for('examiner.bookings',username=curr_examiner.username)}}">Bookings</a></li>
+          <li class="nav-item "><a class="nav-link" href="{{url_for('examiner.evaluations',username=curr_examiner.username)}}">Evaluations</a></li>
+          <li class="nav-item "><a class="nav-link" href="{{url_for('examiner.profile',username=curr_examiner.username)}}">Profile</a></li>
+
+          </ul>
+          <ul class="navbar-nav   ms-md-auto">
+
+            <li class="nav-item  text-center">
+              <a class="nav-logout-btn py-md-2 px-md-3 p-1" href="{{url_for('auth.index')}}">Logout</a>
+            </li>
+          </ul>
+        </div>
+
+      </nav>
+      <div class="content p-1 p-md-2 ">
+        <div class="page-header p-2 text-center text-md-start">
+          <h3 class="fs-3">Welcome {{username.upper()}}!! </h3>
+          <p class="fs-6"> Overview of Examination Management System</p>
+        </div>
+        <div class=" p-2 ">
+          <div class="row g-4 row-cols-1 row-cols-lg-4 row-cols-md-2 text-center">
+            <div class="col">
+              <div class="stat-card p-4 ">
+                <div class="d-flex align-items-center justify-content-center mb-2"><span class="stat-dot me-1 dot-green"></span><span
+                    class="stat-text fs-5">Assigned Exam</span></div>
+                <div class="stat-value  mb-1">{{stats.assigned_exams}}</div>
+                <div class="stat-link" > <a href="{{url_for('examiner.add_exam_slot',username=curr_examiner.username)}}">View Assigned Exams</a></div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="stat-card p-4 ">
+                <div class="d-flex align-items-center justify-content-center mb-2"><span class="stat-dot me-1 dot-blue"></span><span
+                    class="stat-text fs-5">Exam Slots</span></div>
+                <div class="stat-value mb-1">{{stats.slots}}</div>
+                <div class="stat-link"  > <a href="{{url_for('examiner.slots',username=curr_examiner.username)}}">View Exam Slots</a></div>
+              </div>
+            </div>
+            <div class="col ">
+              <div class="stat-card p-4 ">
+                <div class="d-flex align-items-center justify-content-center mb-2"><span class="stat-dot me-1 dot-green"></span><span
+                    class="stat-text fs-5">Evaluations</span></div>
+                <div class="stat-value mb-1">{{stats.evaluations}}</div>
+                <div class="stat-link"  > <a href="{{url_for('examiner.evaluations',username=curr_examiner.username)}}">View Pending Evaluations</a></div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="stat-card p-4 ">
+                <div class="d-flex align-items-center justify-content-center mb-2"><span class="stat-dot me-1 dot-green"></span><span
+                    class="stat-text fs-5">Bookings</span></div>
+                <div class="stat-value mb-1"> {{stats.bookings}} </div>
+               <div class="stat-link"  > <a href="{{url_for('examiner.bookings',username=curr_examiner.username)}}">View student Bookings</a></div>
+              </div>
+            </div>
+            
+             
+            </div>
+          </div>
+<div class="row  mt-3">
+  <div class="col-12">
+    <div class="table-card ">
+      <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+        <h6 class="mb-0 fw-bold fs-5">Upcoming Exam Slots</h6>
+        <a href="#" class="btn btn-sm btn-outline-custom py-2 px-3">View All</a>
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead style="vertical-align: middle; text-align: center;"><tr><th>Exam Slot</th><th>Exam Name</th><th>Start Date</th><th>End Date</th><th>Status</th></tr></thead>
+          <tbody>
+     
+          <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+     
+          <tr><td colspan="5" class="text-center  py-4">No bookings yet</td></tr>
+       
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+        </div>
+
+
+
+      </div>
+    </div>
+  
+  <footer class=" mt-auto text-center bg-secondary p-3  ">
+    <p class="mb-0 fs-6">&copy; 2026 TestTrack — Exam Management Application</p>
+  </footer>
+
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+  <script>
+// const elem = document.querySelector(".login_popup");
+
+// const logout_btn = document.querySelector(".btn-logout");
+
+// logout_btn.addEventListener("click",function (e){
+//   e.preventDefault();
+//   elem.style.padding = "20px";
+//   elem.style.backgroundColor = "red";5bnvb
+//   elem.style.color = "white";
+//   e.preventDefault();
+//   elem.innerText="Log Out is processing";
+// });
+const mydiv = document.getElementsByClassName("stat-card");
+d.addEventListener('mouseenter',function (){
+  div.style.transform = 'translateY(-5px)';
+})
+    mydiv.addEventListener('mouseleave',function (){
+  div.style.transform = 'translateY(0px)';
+})
+  </script> 
+
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Examiner Dashboard</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://getbootstrap.com/docs/5.3/assets/css/docs.css" rel="stylesheet">
+  <link href="{{url_for('static',filename='/css/style.css')}}" rel="stylesheet">
+</head>
+
+<body>
+  <div class="container-fluid ">
+    <div class="container-xl ">
+      <nav class="navbar navbar-expand-md bg-body-tertiary px-3 ">
+
+        <div class="navbar-logo "><a class="navbar-brand" href="{{url_for('examiner.examiner_dashboard',username=curr_examiner.username)}}" method="GET">TestTrack</a></div>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse " id="mainNav">
+          <ul class="navbar-nav me-lg-auto   mb-2 mb-md-0 text-center d-flex  ">
+
+            <li class="nav-item "><a class="nav-link" href="{{url_for('examiner.examiner_dashboard',username=curr_examiner.username)}}">Dashboard</a></li>
+            <li class="nav-item "><a class="nav-link" href="{{url_for('examiner.add_exam_slot',username=curr_examiner.username)}}">Examinations</a></li>
+            <li class="nav-item "><a class="nav-link" href="{{url_for('examiner.slots',username=curr_examiner.username)}}">Slots</a></li>
+            <li class="nav-item "><a class="nav-link" href="{{url_for('examiner.bookings',username=curr_examiner.username)}}">Bookings</a></li>
+            <li class="nav-item "><a class="nav-link" href="{{url_for('examiner.evaluations',username=curr_examiner.username)}}">Evaluations</a></li>
+            <li class="nav-item "><a class="nav-link" href="{{url_for('examiner.profile',username=curr_examiner.username)}}">Profile</a></li>
+
+          </ul>
+          <ul class="navbar-nav   ms-md-auto">
+
+            <li class="nav-item  text-center">
+              <a class="nav-logout-btn py-md-2 px-md-3 p-1" href="{{url_for('auth.index')}}">Logout</a>
+            </li>
+          </ul>
+        </div>
+
+      </nav>
+      <div class="content p-1 p-md-2 ">
+        <div class="page-header p-2 text-center text-md-start">
+          <h3 class="fs-3">Welcome {{username.upper()}}!! </h3>
+          <p class="fs-6"> Overview of Examination Management System</p>
+        </div>
+        <div class=" p-2 ">
+          <div class="row g-4 row-cols-1 row-cols-lg-4 row-cols-md-2 text-center">
+            <div class="col">
+              <div class="stat-card p-4 ">
+                <div class="d-flex align-items-center justify-content-center mb-2"><span class="stat-dot me-1 dot-green"></span><span
+                    class="stat-text fs-5">Assigned Exam</span></div>
+                <div class="stat-value  mb-1">{{stats.assigned_exams}}</div>
+                <div class="stat-link"> <a href="{{url_for('examiner.add_exam_slot',username=curr_examiner.username)}}">View Assigned Exams</a></div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="stat-card p-4 ">
+                <div class="d-flex align-items-center justify-content-center mb-2"><span class="stat-dot me-1 dot-blue"></span><span
+                    class="stat-text fs-5">Exam Slots</span></div>
+                <div class="stat-value mb-1">{{stats.slots}}</div>
+                <div class="stat-link"> <a href="{{url_for('examiner.slots',username=curr_examiner.username)}}">View Exam Slots</a></div>
+              </div>
+            </div>
+            <div class="col ">
+              <div class="stat-card p-4 ">
+                <div class="d-flex align-items-center justify-content-center mb-2"><span class="stat-dot me-1 dot-green"></span><span
+                    class="stat-text fs-5">Evaluations</span></div>
+                <div class="stat-value mb-1">{{stats.evaluations}}</div>
+                <div class="stat-link"> <a href="{{url_for('examiner.evaluations',username=curr_examiner.username)}}">View Pending Evaluations</a></div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="stat-card p-4 ">
+                <div class="d-flex align-items-center justify-content-center mb-2"><span class="stat-dot me-1 dot-green"></span><span
+                    class="stat-text fs-5">Bookings</span></div>
+                <div class="stat-value mb-1"> {{stats.bookings}} </div>
+                <div class="stat-link"> <a href="{{url_for('examiner.bookings',username=curr_examiner.username)}}">View student Bookings</a></div>
+              </div>
+            </div>
+
+
+          </div>
+        </div>
+        <div class="row  mt-5 mb-5">
+          <div class="col-12">
+            <div class="table-card ">
+              <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+                <h6 class="mb-0 fw-bold fs-5">Upcoming Exam Slots</h6>
+                <a href="{{url_for('examiner.slots',username=curr_examiner.username)}}" class="btn btn-sm btn-outline-custom py-2 px-3">View All</a>
+              </div>
+              <div class="table-responsive">
+                <table class="table">
+                  <thead style="vertical-align: middle; text-align: center;">
+                    <tr>
+                      <th>Exam Slot</th>
+                      <th>Exam Name</th>
+                      <th>Exam Date</th>
+                      <th>Timeline</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody style="vertical-align: middle; text-align: center;">
+                    {% for slot in upcoming_slots %}
+                    <tr>
+                      <td>{{ slot.slot_id }}</td>
+                      <td>{{ slot.exam.exam_name }}</td>
+                      <td>{{ slot.exam_date }}</td>
+                      <td>{{ slot.start_time.strftime('%H:%M') }} - {{ slot.end_time.strftime('%H:%M') }}</td>
+                      <td>{{ slot.status }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                      <td colspan="5" class="text-center  py-4">No upcoming slots yet</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+
+    </div>
+  </div>
+
+  <footer class=" mt-auto text-center bg-secondary p-3  ">
+    <p class="mb-0 fs-6">&copy; 2026 TestTrack — Exam Management Application</p>
+  </footer>
+
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</html>

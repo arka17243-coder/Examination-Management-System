@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://getbootstrap.com/docs/5.3/assets/css/docs.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+  
+</head>
+<body>
+  <div class="container-fluid">
+    <div class="container-xl">
+      <nav class="navbar navbar-expand-md bg-body-tertiary px-3">
+  <div class="navbar-logo">
+    <a class="navbar-brand" href="{{ url_for('student.student_dashboard', username=curr_student.username) }}">TestTrack</a>
+  </div>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="mainNav">
+    <ul class="navbar-nav me-lg-auto mb-2 mb-md-0 text-center d-flex">
+      <li class="nav-item"><a class="nav-link" href="{{ url_for('student.student_dashboard', username=curr_student.username) }}">Dashboard</a></li>
+      <li class="nav-item"><a class="nav-link" href="{{ url_for('student.student_examinations', username=curr_student.username) }}">Examinations</a></li>
+      <li class="nav-item"><a class="nav-link" href="{{ url_for('student.student_bookings', username=curr_student.username) }}">Bookings</a></li>
+      <li class="nav-item"><a class="nav-link" href="{{ url_for('student.student_scorecard', username=curr_student.username) }}">Scorecard</a></li>
+      <li class="nav-item"><a class="nav-link" href="{{ url_for('student.student_profile', username=curr_student.username) }}">Profile</a></li>
+    </ul>
+    <ul class="navbar-nav ms-md-auto">
+      <li class="nav-item text-center">
+        <a class="nav-logout-btn py-md-2 px-md-3 p-1" href="{{ url_for('auth.index') }}">Logout</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+      
+<div class="content p-1 p-md-2"><div class="intro p-3 d-flex flex-column flex-sm-row align-items-center mb-3"><div class="d-flex flex-column"><h4 class="fs-4 text-center text-sm-start">Welcome {{ curr_student.username.upper() }}!!</h4><p class="fs-6">Update profile information.</p></div></div>
+<div class="add-course p-3 mb-auto"><div><h6 class="fs-5 mb-2">Update Profile</h6></div>
+<form class="row g-3" method="POST" action="{{ url_for('student.student_profile', username=curr_student.username) }}">
+  <div class="col-md-5"><label class="form-label" for="username">Username</label><input type="text" class="form-control" id="username" value="{{ curr_student.username }}" disabled></div>
+  <div class="col-md-5"><label class="form-label" for="full_name">Full Name</label><input type="text" class="form-control" id="full_name" name="full_name" value="{{ curr_student.full_name }}" required></div>
+  <div class="col-md-5"><label class="form-label" for="email">Email</label><input type="email" class="form-control" id="email" name="email" value="{{ curr_student.email or '' }}"></div>
+  <div class="col-md-5"><label class="form-label" for="mobile_no">Mobile Number</label><input type="text" class="form-control" id="mobile_no" name="mobile_no" value="{{ curr_student.mobile_no or '' }}"></div>
+  <div class="col-md-5"><label class="form-label" for="department">Department</label><input type="text" class="form-control" id="department" value="{{ curr_student.department or '' }}" disabled></div>
+  <div class="col-12"><button class="btn btn-primary" type="submit">Update</button></div>
+</form></div></div>
+    </div>
+  </div>
+  <footer class="mt-auto text-center bg-secondary p-3">
+    <p class="mb-0 fs-6">&copy; 2026 TestTrack — Exam Management Application</p>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

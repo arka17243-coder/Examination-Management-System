@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>admin dashboard</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://getbootstrap.com/docs/5.3/assets/css/docs.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+
+<body>
+  <div class="container-fluid ">
+    <div class="container-xl ">
+      <nav class="navbar navbar-expand-md bg-body-tertiary px-3 ">
+
+        <div class="navbar-logo "><a class="navbar-brand" href="{{url_for('auth.index')}}" method="GET">TestTrack</a>
+        </div>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse " id="mainNav">
+          <ul class="navbar-nav me-lg-auto   mb-2 mb-md-0 text-center d-flex  ">
+
+            <li class="nav-item "><a class="nav-link" href="{{url_for('admin.admin_dashboard')}}">Dashboard</a></li>
+            <li class="nav-item "><a class="nav-link" href="{{url_for('admin.courses')}}">Courses</a></li>
+            <li class="nav-item "><a class="nav-link" href="{{url_for('admin.exam')}}">Examinations</a></li>
+            <li class="nav-item "><a class="nav-link" href="{{url_for('admin.student')}}">Students</a></li>
+            <li class="nav-item "><a class="nav-link" href="{{url_for('admin.examiners')}}">Examinars</a></li>
+           <!--  No need to have rubrics instead get through rubrics from exam page-->
+            <li class="nav-item "><a class="nav-link" href="{{url_for('admin.slots')}}">Slots</a></li>
+            <li class="nav-item "><a class="nav-link" href="{{url_for('admin.bookings')}}">Bookings</a></li>
+
+          </ul>
+          <ul class="navbar-nav   ms-md-auto">
+
+            <li class="nav-item  text-center">
+              <a class="nav-logout-btn py-md-2 px-md-3 p-1" href="{{url_for('auth.index')}}">Logout</a>
+            </li>
+          </ul>
+        </div>
+
+      </nav>
+      <div class="content p-1 p-md-2 ">
+        <div class="page-header p-2 text-center text-md-start">
+          <h3 class="fs-3">Admin Dashboard</h3>
+          <p class="fs-6"> Overview of Examination Management System</p>
+        </div>
+        <div class=" p-2 ">
+          <div class="row g-4 row-cols-1 row-cols-md-3 row-cols-sm-2 text-center  ">
+            <div class="col ">
+              <div class="stat-card p-4 ">
+                <div class="d-flex align-items-center justify-content-center mb-1"><span
+                    class="stat-dot me-1 dot-green"></span><span class="stat-text fs-5">Total Courses</span></div>
+                <div class="stat-value  mb-1">{{stats.courses}}</div>
+                <div class="stat-link"> <a href="{{url_for('admin.courses')}}">Manage Cources</a></div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="stat-card p-4 ">
+                <div class="d-flex align-items-center justify-content-center mb-2"><span
+                    class="stat-dot me-1 dot-blue"></span><span class="stat-text fs-5">Total Exams</span></div>
+                <div class="stat-value mb-1">{{stats.exam}}</div>
+                <div class="stat-link"> <a href="{{url_for('admin.exam')}}">Manage Exams</a></div>
+              </div>
+            </div>
+            <div class="col ">
+              <div class="stat-card p-4 ">
+                <div class="d-flex align-items-center justify-content-center mb-2"><span
+                    class="stat-dot me-1 dot-green"></span><span class="stat-text fs-5">Total Students</span></div>
+                <div class="stat-value mb-1">{{stats.students}}</div>
+                <div class="stat-link"> <a href="{{url_for('admin.student')}}">Manage Students</a></div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="stat-card p-4 ">
+                <div class="d-flex align-items-center justify-content-center mb-2"><span
+                    class="stat-dot me-1 dot-green"></span><span class="stat-text fs-5">Total Examinars</span></div>
+                <div class="stat-value mb-1">{{stats.examiners}}</div>
+                <div class="stat-link"> <a href="{{url_for('admin.examiners')}}">Manage Examinars</a></div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="stat-card p-4 ">
+                <div class="d-flex align-items-center justify-content-center mb-2 "><span
+                    class="stat-dot me-1 dot-blue "></span><span class="stat-text fs-5">Total Exam Slots</span></div>
+                <div class="stat-value mb-1">{{stats.slots}}</div>
+                <div class="stat-link"> <a href="{{url_for('admin.slots')}}">Manage Slots</a></div>
+
+              </div>
+            </div>
+            <div class="col">
+              <div class="stat-card p-4 ">
+                <div class="d-flex align-items-center justify-content-center mb-2"><span
+                    class="stat-dot me-1 dot-blue"></span><span class="stat-text fs-5">Total Bookings</span></div>
+                <div class="stat-value mb-1">{{stats.bookings}}</div>
+                <div class="stat-link"> <a href="{{url_for('admin.bookings')}}">Manage Bookings</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="row g-4 mt-3">
+            <div class="col-lg-7">
+              <div class="table-card px-3">
+                <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+                  <h6 class="mb-0 fw-bold fs-5">Recent Bookings</h6>
+                  <a href="{{url_for('admin.bookings')}}" class="btn btn-sm btn-outline-custom py-2 px-3">View All</a>
+                </div>
+                <div class="table-responsive">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>Student</th>
+                        <th>Exam</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+{%for booking,user,exam ,slots in recent_bookings %}
+                      <tr>
+                        <td>{{user.username}}</td>
+                        <td>{{exam.exam_name}}</td>
+                        <td>{{slots.exam_date}}</td>
+                        <td>{{booking.status}}</td>
+                      </tr>
+{% else %}
+                      <tr>
+                        <td colspan="4" class="text-center text-muted py-4">No Bookings Yet</td>
+                      </tr>
+{% endfor%}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="table-card px-3">
+                <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+                  <h6 class="mb-0 fw-bold fs-5">Recent Exams</h6>
+
+                  <a href="{{url_for('admin.exam')}}" class="btn btn-sm btn-outline-custom px-3 py-2">View All</a>
+                </div>
+                <div class="table-responsive">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                     <th>Exam Name</th>
+                
+                        <th>Exam Type</th>                  
+                        <th>Status</th>
+               
+                      </tr>
+                    </thead>
+                    <tbody>
+{%for exam  in recent_exams %}
+                      <tr>
+                        <td>{{exam.exam_name}}</td>
+                  
+                          <td> {{exam.exam_type}}</td>
+                          <td> {{exam.status}}</td>
+                      </tr>
+{% else %}
+                      <tr>
+                        <td colspan="3" class="text-center text-muted py-4">No Exams Yet</td>
+                      </tr>
+{% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+
+      </div>
+    </div>
+  </div>
+  <footer class=" mt-auto text-center bg-secondary p-3  ">
+    <p class="mb-0 fs-6">&copy; 2026 TestTrack — Exam Management Application</p>
+  </footer>
+
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+<!-- <script>
+// const elem = document.querySelector(".login_popup");
+
+// const logout_btn = document.querySelector(".btn-logout");
+
+// logout_btn.addEventListener("click",function (e){
+//   e.preventDefault();
+//   elem.style.padding = "20px";
+//   elem.style.backgroundColor = "red";5bnvb
+//   elem.style.color = "white";
+//   e.preventDefault();
+//   elem.innerText="Log Out is processing";
+// });
+const mydiv = document.getElementsByClassName("stat-card");
+d.addEventListener('mouseenter',function (){
+  div.style.transform = 'translateY(-5px)';
+})
+    mydiv.addEventListener('mouseleave',function (){
+  div.style.transform = 'translateY(0px)';
+})
+  </script> -->
+
+</html>

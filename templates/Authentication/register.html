@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TestTrack</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://getbootstrap.com/docs/5.3/assets/css/docs.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <link href="../../static/css/style.css" rel="stylesheet">
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+  <div class="container-fluid ">
+    <div class="container">
+      <nav class="navbar  navbar-expand-md bg-body-tertiary">
+        <div class="container-fluid" bis_skin_checked="1">
+          <div class="navbar-logo"><a class="navbar-brand" href="{{url_for('auth.index')}}" method="GET">TestTrack</a></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent" bis_skin_checked="1">
+            <ul class="navbar-nav me-auto mb-2 mb-md-0 text-center">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="/home" method="GET">Home</a>
+              </li>
+              
+            </ul>
+
+            <form class="text-center">
+              <a href="#" class="login btn btn-primary " type="submit" value="Login">Login</a>
+            </form>
+          </div>
+        </div>
+      </nav>
+
+      <div class=" row middle-region py-3 align-items-center text-md-start text-center">
+        <div class="col-md-6 col-12  py-4 part-1  ">
+          <div class>
+            <p class="fs-2 fw-bold">TestTrack</p>
+            <p class="fs-4">Best Examination managing Application</p>
+          </div>
+          <button type="button" class="btn btn-primary">Login</button>
+        </div>
+        <div class="col-md-6 col-12 p-md-4 p-5 part-2 ">
+          <img class="img-fluid" src="../../static/images/landing_img.jpg">
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+  <div class="modal-overlay  position-fixed overflow-y-scroll  d-flex align-items-start justify-content-center  ">
+    <div class=" modal-container d-flex flex-column  text-center bg-white ">
+
+      <a href="{{ url_for('auth.index') }}" class="close-btn" aria-label="Close modal">&times;</a>
+
+      <div class="panel-header text-center mb-1">
+        <h3 class="fs-4">Register</h3>
+        <p class="fs-6">To access your personalized trekking experience</p>
+      </div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-container p-2">
+      {% for danger, message in messages %}
+     
+        <div class="alert alert-danger">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+
+      <form action="{{url_for('auth.register')}}" method="POST" class="register-form d-flex flex-column">
+
+        <div class="form-field pb-1 ">
+          <label for="userId" class=" d-flex justify-content-start">User ID <span class="asterisk">*</span></label>
+          <div class="justify-content-center p-1"><input class="p-2" type="text" id="userId" name="userId"
+              placeholder="Enter User ID">
+          </div>
+        </div>
+
+        <div class="form-field pb-1 ">
+          <label for="password" class="d-flex justify-content-start">Password <span class="asterisk">*</span></label>
+          <div class="password-input-wrapper p-1">
+            <input class="p-2 " type="password" id="password" name="password" placeholder="Enter Password" required>
+          </div>
+        </div>
+        <div class="form-field pb-1 ">
+          <label for="confirm_password" class="d-flex justify-content-start"> Confirm Password <span
+              class="asterisk">*</span></label>
+          <div class="password-input-wrapper p-1">
+            <input class="p-2 " type="password" id="confirm_password" name="confirm_password" placeholder="Enter Password" required>
+          </div>
+        </div>
+        <div class="form-field pb-1 ">
+          <label for="fullname" class=" d-flex justify-content-start">Full Username <span
+              class="asterisk">*</span></label>
+          <div class="justify-content-center p-1"><input class="p-2" type="text" id="fullname" name="fullname"
+              placeholder="Enter User Name">
+          </div>
+        </div>
+
+        <div class="form-field-choice d-flex align-items-center flex-wrap pb-3 ">
+
+          <label for="role" class=" me-3">Select User<span class="asterisk">*</span></label>
+          <div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="role" id="role" value="examiner">
+              <label class="form-check-label" for="role"> Examiner </label>
+            </div>
+            <div class="form-check form-check-inline ">
+              <input class="form-check-input" type="radio" name="role" id="role" value="student">
+              <label class="form-check-label" for="role"> Student </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-field pb-1 ">
+          <label for="moblile_no" class=" d-flex justify-content-start">Mobile No</label>
+          <div class="justify-content-center p-1"><input class="p-2" type="text" id="mobile_no" name="mobile_no"
+              placeholder="Enter Mobile No">
+          </div>
+        </div>
+        <div class="form-field pb-1 ">
+          <label for="emailId" class=" d-flex justify-content-start">Email Id<span class="asterisk"></span></label>
+          <div class="justify-content-center p-1"><input class="p-2" type="text" id="emailId" name="emailId"
+              placeholder="Enter Email Id">
+          </div>
+        </div>
+        <div class="form-field pb-3 ">
+          <label for="department" class=" d-flex justify-content-start">Department<span class="asterisk">*</span></label>
+          <div class="justify-content-center p-1"><input class="p-2" type="text" id="department" name="department"
+              placeholder="Enter Department Name">
+          </div>
+        </div>
+
+        <button type="submit" class="form-submit-btn p-2 fs-5 fw-normal">Register</button>
+      </form>
+
+      <div class="modal-footer justify-content-center p-1">
+        <p class="fs-6 p-1">Already Registered? <a href="{{url_for('auth.login')}}" class="accent-link fs-6">Sign In</a></p>
+
+
+      </div>
+
+    </div>
+  </div>
+  <footer class=" mt-auto text-center bg-secondary p-3  ">
+    <p class="mb-0 fs-6">&copy; 2026 TestTrack — Exam Management Application</p>
+  </footer>
+</body>
+
+</html>

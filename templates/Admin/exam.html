@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin dashboard</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://getbootstrap.com/docs/5.3/assets/css/docs.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+
+<body>
+  <div class="container-fluid ">
+    <div class="container-xl ">
+      <nav class="navbar navbar-expand-md bg-body-tertiary px-sm-3 ">
+
+        <div class="navbar-logo "><a class="navbar-brand" href="{{url_for('auth.index')}}" method="GET">TestTrack</a>
+        </div>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse " id="mainNav">
+          <ul class="navbar-nav me-lg-auto   mb-2 mb-md-0 text-center d-flex  ">
+
+
+            <li class="nav-item "><a class="nav-link" href="{{url_for('admin.admin_dashboard')}}">Dashboard</a></li>
+            <li class="nav-item "><a class="nav-link" href="{{url_for('admin.courses')}}">Courses</a></li>
+            <li class="nav-item "><a class="nav-link" href="{{url_for('admin.exam')}}">Examinations</a></li>
+            <li class="nav-item "><a class="nav-link" href="{{url_for('admin.student')}}">Students</a></li>
+            <li class="nav-item "><a class="nav-link" href="{{url_for('admin.examiners')}}">Examinars</a></li>
+         
+            <li class="nav-item "><a class="nav-link" href="{{url_for('admin.slots')}}">Slots</a></li>
+            <li class="nav-item "><a class="nav-link" href="{{url_for('admin.bookings')}}">Bookings</a></li>
+          </ul>
+          <ul class="navbar-nav   ms-md-auto">
+
+            <li class="nav-item  text-center">
+              <a class="nav-logout-btn py-md-2 px-md-3 p-1" href="{{url_for('auth.index')}}">Logout</a>
+            </li>
+          </ul>
+        </div>
+
+      </nav>
+      <div class="content p-1 p-md-2 ">
+        <div class="intro p-3 d-flex flex-column flex-sm-row  align-items-center mb-3">
+          <div class="d-flex flex-column">
+            <h4 class="fs-4 text-center text-sm-start">Manage Examinations</h4>
+            <p class="fs-6">Create, Update and Manage exams.. </p>
+          </div>
+          <div class=" tot-courses ms-sm-auto p-1">Total Exams <span class="fw-medium">{{stat.all_exams}}</span></div>
+        </div>
+
+        <div class="add-course p-3 mb-3">
+          <div>
+            <h6 class="fs-5 mb-2">Create Examinations</p>
+          </div>
+
+          <form class="row g-3" action="{{url_for('admin.admin_add_exams')}}" method="POST">
+            <div class="col-md-5">
+              <label for="examname" class="form-label">Exam Name</label>
+              <input type="text" class="form-control" id="examname" placeholder="eg. Mad1" name="examname">
+            </div>
+            <div class="col-md-5">
+              <label for="examtype" class="form-label">Exam Type</label>
+              <select id="examtype" class="form-select" name="examtype">
+                <option selected>Exam Type</option>
+                <option>Viva</option>
+                <option>Practical</option>
+                <option>Demo</option>
+                <option>Assesment</option>
+              </select>
+            </div>
+
+            <div class="col-md-5">
+              <label for="course_id" class="form-label">Course </label>
+              <select id="course_id" class="form-select" name="course_id">
+                <option value="" selected disabled>Select Course</option>
+                {% for course in courses %}
+
+                <option value="{{ course.course_id }}">
+                  {{ course.course_name }} ({{ course.course_id }})
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-5">
+              <label for="duration" class="form-label">Duration(minutes)</label>
+              <input type="number" class="form-control" id="duration" placeholder="Enter Duration" name="duration">
+            </div>
+            <div class="col-md-5">
+              <label for="maxmarks" class="form-label">Maximum Marks</label>
+              <input type="number" class="form-control" id="maxmarks" placeholder="Enter maximum marks" name="maxmarks">
+            </div>
+
+            <div class="col-md-5">
+              <label for="scsdate" class="form-label">Slot Creation Start Date</label>
+              <input type="date" class="form-control" id="scsdate" name="scsdate">
+            </div>
+
+
+            <div class="col-md-5">
+              <label for="scedate" class="form-label">Slot Creation End Date</label>
+              <input type="date" class="form-control" id="scedate" name="scedate">
+            </div>
+
+            <div class="col-md-5">
+              <label for="sbsdate" class="form-label">Slot Booking Start Date</label>
+              <input type="date" class="form-control" id="sbsdate" name="sbsdate">
+            </div>
+
+            <div class="col-md-5">
+              <label for="sbedate" class="form-label">Slot Booking End Date</label>
+              <input type="date" class="form-control" id="sbedate" name="sbedate">
+            </div>
+              <div class="col-md-5">
+              <label for="examiner_id" class="form-label">Examiner</label>
+              <select id="examiner_id" class="form-select" name="examiner_id">
+                <option value="" selected disabled>Select Examiner</option>
+                {% for examiner in examiners %}
+                <option value="{{ examiner.user_id }}">
+                  {{ examiner.user_id }}
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-5">
+              <label for="status" class="form-label">Status</label>
+              <select id="status" class="form-select" name="status">
+                <option selected>Select Status</option>
+                <option>Draft</option>
+                <option>Booking Open</option>
+                <option>Booking Closed</option>
+                <option>Booking Completed</option>
+                <option>Slot Creation</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <button type="submit" class="btn btn-primary">Create Examination</button>
+            </div>
+          </form>
+
+
+        </div>
+        <div class="course-list p-3">
+          <div class="mb-4">
+            <h6 class="fs-5"> Examnation</h6>
+          </div>
+          <div>
+
+            <form method="GET" action="{{url_for('admin.exam')}}"
+              class="input-group mb-3 d-flex flex-column flex-md-row">
+              <input type="search" name="q" value="{{ q or ''}}" class="form-control text-muted me-4"
+                placeholder="Search by course id, exam name, exam id, type..">
+              <button class="btn btn-outline-success px-4 me-3 rounded " type="submit">Search</button>
+              <a class="btn  btn-outline-secondary px-4 rounded" href="{{ url_for('admin.exam') }}">Reset</a>
+            </form>
+
+
+
+
+          </div>
+          <div class="row mt-3">
+            <div class="col-12">
+              <div class="table-card ">
+
+                <div class="table-responsive">
+                  <table class="table">
+                    <thead style="vertical-align: middle; text-align: center;">
+                      <tr>
+                        <th>Exam ID</th>
+                        <th>Course ID</th>
+                        <th>Exam Name</th>
+                        <th>Exam Type</th>
+                        <th>Duration</th>
+                        <th>Max Marks</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for item in exam %}
+                      <tr>
+                        <td>{{item.exam_id}}</td>
+                        <td>{{item.course_id}}</td>
+                        <td>{{item.exam_name}} </td>
+                        <td>{{item.exam_type}} </td>
+                        <td>{{item.duration}} </td>
+                        <td>{{item.max_marks}} </td>
+                        <td>{{item.status}} </td>
+                        <td>
+                          <div class="d-flex flex-row pt-1 justify-content-center"
+                            style="vertical-align: middle; text-align: center;">
+                            <a href="{{ url_for('admin.edit_exam', exam_id=item.exam_id) }}"
+                              class="btn btn-outline-success px-4 me-2 rounded">
+                              Edit
+                            </a>
+                            <form action="{{ url_for('admin.delete_exam',  exam_id=item.exam_id) }}" method="POST"
+                              onsubmit="return confirm('Are you sure you want to delete this exam?');">
+                              <button class="btn btn-outline-danger px-4 me-2 rounded" type="submit">Delete</button>
+                            </form>
+                            <a href="{{ url_for('admin.rubrics',exam_id=item.exam_id)}}"
+                              class="btn btn-outline-success px-4  rounded">
+                              Rubrics
+                            </a> 
+                          </div>
+                        </td>
+                      </tr>
+                      {% else%}
+                      <tr>
+                        <td colspan="8" class="text-center  py-4">No Exams Yet</td>
+                      </tr>
+                      {%endfor%}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+  </div>
+  <footer class=" mt-auto text-center bg-secondary p-3  ">
+    <p class="mb-0 fs-6">&copy; 2026 TestTrack — Exam Management Application</p>
+  </footer>
+
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+</html>

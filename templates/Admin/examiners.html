@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>admin dashboard</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://getbootstrap.com/docs/5.3/assets/css/docs.css" rel="stylesheet">
+ <link href="{{url_for('static',filename='css/style.css')}}" rel="stylesheet">
+</head>
+
+<body>
+  <div class="container-fluid ">
+    <div class="container-xl ">
+      <nav class="navbar navbar-expand-md bg-body-tertiary px-sm-3 ">
+
+        <div class="navbar-logo ">  <a class="navbar-brand" href="{{url_for('auth.index')}}" method="GET">TestTrack</a>  </div>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+          <span class="navbar-toggler-icon">   </span>
+        </button>
+        <div class="collapse navbar-collapse " id="mainNav">
+          <ul class="navbar-nav me-lg-auto   mb-2 mb-md-0 text-center d-flex  ">
+
+           
+            <li class="nav-item ">  <a class="nav-link" href="{{url_for('admin.admin_dashboard')}}">Dashboard</a>  </li>
+            <li class="nav-item ">   <a class="nav-link" href="{{url_for('admin.courses')}}">Courses</a>  </li>
+            <li class="nav-item ">   <a class="nav-link" href="{{url_for('admin.exam')}}">Examinations</a>  </li>
+            <li class="nav-item ">   <a class="nav-link" href="{{url_for('admin.student')}}">Students</a>   </li>
+            <li class="nav-item ">  <a class="nav-link" href="{{url_for('admin.examiners')}}">Examinars</a>   </li>
+           
+            <li class="nav-item ">   <a class="nav-link" href="{{url_for('admin.slots')}}">Slots</a>   </li>
+            <li class="nav-item ">   <a class="nav-link" href="{{url_for('admin.bookings')}}">Bookings</a>   </li>
+          </ul>
+          <ul class="navbar-nav   ms-md-auto">
+
+            <li class="nav-item  text-center">
+              <a class="nav-logout-btn py-md-2 px-md-3 p-1" href="{{url_for('auth.index')}}">Logout</a>
+            </li>
+          </ul>
+        </div>
+
+      </nav>
+      <div class="content p-1 p-md-2 ">
+        <div class="intro p-3 d-flex flex-column flex-sm-row  align-items-center mb-3">
+          <div class="d-flex flex-column">
+            <h4 class="fs-4 text-center text-sm-start">Manage Examiner</h4>
+            <p class="fs-6">Add, Activate, and Deactivate examiners.. </p>
+          </div>
+          <div class="tot-courses ms-sm-auto p-1"> Total Examiners {{stat.tot_examiners}}</div>
+        </div>
+        <div class="add-course p-3 mb-3">
+          <div>
+            <h6 class="fs-5 mb-2"> Add Examiner</p>
+          </div>
+          <form class="row g-3" action="{{url_for('admin.add_examiner')}}" method="POST">
+            <div class="col-md-5">
+              <label class="form-label" for="username">Username</label>
+              <input type="text" class="form-control" id="username" name="username" placeholder="Enter username"
+                required>
+            </div>
+            <div class="col-md-5">
+              <label class="form-label" for="password">Password</label>
+              <input type="password" class="form-control" id="password" name="password" required minlength="4"
+                placeholder="Enter password">
+            </div>
+            <div class="col-md-5">
+              <label class="form-label" for="full_name">Full Name</label>
+              <input type="text" class="form-control" id="full_name" name="full_name" placeholder="Enter full name">
+            </div>
+
+            <div class="col-md-5">
+              <label class="form-label" for="email">Email</label>
+              <input type="email" class="form-control" id="email" name="email" placeholder="Enter email address"
+                required>
+            </div>
+            <div class="col-md-5">
+              <label class="form-label" for="phone">Mobile Number</label>
+              <input type="text" class="form-control" id="phone" name="phone" placeholder="Enter mobile number">
+            </div>
+            <div class="col-md-5">
+              <label class="form-label" for="department">Department</label>
+              <input type="text" class="form-control" id="department" name="department" placeholder="Enter Department">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="examinerstatus">Select Status</label>
+              <select class="form-control" id="examinerstatus" name="examinerstatus">
+                <option class="selected">Select Status</option>
+                <option class="selected">Active </option>
+                <option class="selected">Backlist</option>
+               
+              </select>
+            </div>
+
+
+
+            <div class="col-12">
+              <button type="submit" class="btn btn-primary">Add Examiner</button>
+            </div>
+          </form>
+        </div>
+        <div class="course-list p-3">
+          <div class="mb-4">
+            <h6 class="fs-5">Examiner List</h6>
+          </div>
+          <div>
+
+            <form  action="GET" action="{{url_for('admin.examiners')}}"    class="input-group mb-3 d-flex flex-column flex-md-row">
+              <input type="search" class="form-control text-muted me-3" name="q" value="{{ q or '' }}"
+                placeholder="Search by examiner username, examiner full name.." area-label="search cources">
+              <button class="btn btn-outline-success px-4 me-3 rounded " type="submit">Search</button>
+              <a href="{{url_for('admin.examiners')}}" class="btn  btn-outline-secondary px-4 rounded" >Reset</a>
+            </form>
+
+          </div>
+          <div class="row mt-3">
+            <div class="col-12">
+              <div class="table-card px-3">
+
+                <div class="table-responsive">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Department</th>
+                        <th>Email Id</th>
+                        <th>Mobile Number</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                 {% for item in examiner %}
+                      <tr>
+                        <td> {{item.user_id}}</td>
+                        <td>  {{item.username}} </td>
+                        <td>  {{item.department}} </td>
+                        <td>  {{item.email}} </td>
+                        <td>  {{item.mobile_no}} </td>
+                        <td> {{item.status}} </td>
+                        <td>
+
+                          {% if item.status == 'Pending' %}
+                          <div class="d-flex flex-row pt-1 justify-content-center" style="vertical-align: middle; 
+text-align: center;">
+                           <a class="btn btn-outline-success px-4 me-2 rounded "  href="{{url_for('admin.edit_examiner',examiner_id=item.user_id)}}"> View </a>                            
+                           
+                           <form method="POST" action="{{url_for('admin.toggle_examiner',examiner_id = item.user_id)}}"> 
+                           <button class="btn btn-outline-success px-4 me-2 rounded " type="submit">Approve</button>  
+                          </form>
+                           
+                              
+                            <form method="POST" action="{{url_for('admin.remove_examiner',examiner_id = item.user_id)}}">   
+                             <button class="btn btn-outline-danger px-4 me-2 rounded "  type="submit"> Reject </button>  
+                                 </form>   
+                          </div>
+                          {% elif item.status == 'Active' or 'Backlist' %}
+                            <div class="d-flex flex-row pt-1 justify-content-center">
+                            <a class="btn btn-outline-success px-4 me-2 rounded "  href="{{url_for('admin.edit_examiner',examiner_id=item.user_id)}}"> View </a>                            
+                           
+                            <form method="POST" action="{{url_for('admin.remove_examiner',examiner_id = item.user_id)}}">   
+                             <button class="btn btn-outline-danger px-4 me-2 rounded "  type="submit"> Delete </button>  
+                                 </form>                
+                          </div>
+                          {% endif %}
+                        </td>
+                      </tr>
+                   
+                  {% else %}
+                      <tr>
+                        <td colspan="7" class="text-center  py-4">No Examiner yet</td>
+                      </tr>
+                  {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+
+
+    </div>
+  </div>
+  <footer class=" mt-auto text-center bg-secondary p-3  ">
+    <p class="mb-0 fs-6">&copy; 2026 TestTrack — Exam Management Application</p>
+  </footer>
+
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</html>

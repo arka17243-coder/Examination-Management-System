@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>admin dashboard</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://getbootstrap.com/docs/5.3/assets/css/docs.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+
+<body>
+  <div class="container-fluid ">
+    <div class="container-xl ">
+      <nav class="navbar navbar-expand-md bg-body-tertiary px-sm-3 ">
+
+        <div class="navbar-logo "><a class="navbar-brand" href="{{url_for('auth.index')}}" method="GET">TestTrack</a>
+        </div>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse " id="mainNav">
+          <ul class="navbar-nav me-lg-auto   mb-2 mb-md-0 text-center d-flex  ">
+
+            <li class="nav-item "><a class="nav-link" href="{{url_for('admin.admin_dashboard')}}">Dashboard</a></li>
+            <li class="nav-item "><a class="nav-link" href="{{url_for('admin.courses')}}">Courses</a></li>
+            <li class="nav-item "><a class="nav-link" href="{{url_for('admin.exam')}}">Examinations</a></li>
+            <li class="nav-item "><a class="nav-link" href="{{url_for('admin.student')}}">Students</a></li>
+            <li class="nav-item "><a class="nav-link" href="{{url_for('admin.examiners')}}">Examinars</a></li>
+            <li class="nav-item "><a class="nav-link" href="{{url_for('admin.slots')}}">Slots</a></li>
+            <li class="nav-item "><a class="nav-link" href="{{url_for('admin.bookings')}}">Bookings</a></li>
+
+          </ul>
+          <ul class="navbar-nav   ms-md-auto">
+
+            <li class="nav-item  text-center">
+              <a class="nav-logout-btn py-md-2 px-md-3 p-1" href="{{url_for('auth.index')}}">Logout</a>
+            </li>
+          </ul>
+        </div>
+
+      </nav>
+      <div class="content p-1 p-md-2 ">
+        <div class="intro p-3 d-flex flex-column flex-sm-row  align-items-center mb-3">
+          <div class="d-flex flex-column">
+            <h4 class="fs-4 text-center text-sm-start">Manage Cources</h4>
+            <p class="fs-6">Create, Update and Manage academic cources.. </p>
+          </div>
+          <div class=" tot-courses ms-sm-auto p-1">Total Cources <span
+              class="fw-medium">{{stat.tot_courses}}</span></div>
+        </div>
+        <div class="add-course p-3 mb-3">
+          <div>
+            <h6 class="fs-5 mb-2"> Edit New Course</h6>
+          </div>
+          <form class="row g-3" method="POST" action="{{ url_for('admin.edit_course', course_id=course.course_id) }}">
+            <div class="col-md-4">
+              <label for="courseid" class="form-label">Course Code</label>
+              <input type="text" class="form-control" id="courseid" value="{{ course.course_id }}" disabled>
+            </div>
+            <div class="col-md-4">
+              <label for="coursename" class="form-label">Course Name</label>
+              <input type="text" class="form-control" id="coursename" value="{{ course.course_name }}"
+                placeholder="Enter Course Name" name="course_name">
+            </div>
+            <div class="col-md-4">
+              <label for="inputState" class="form-label">Status</label>
+              <select id="inputState" name="inputState" class="form-select">
+                <option value="Active" {% if course.status=='Active' %}selected{% endif %}>Active</option>
+                <option value="Pending" {% if course.status=='Pending' %}selected{% endif %}>Pending</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label for="description" class="form-label">Description</label>
+              <textarea class="form-control" id="description" rows="3" placeholder="Enter course description here..."
+                name="description">{{ course.description or '' }}</textarea>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-primary">Update Course</button>
+            </div>
+          </form>
+
+        </div>
+        <div class="course-list p-3">
+          <div class="mb-4">
+            <h6 class="fs-5"> Course List</h6>
+          </div>
+          <div>
+
+            <!-- <form class="input-group mb-3 d-flex flex-column flex-md-row">
+ <input type="search" class="form-control text-muted me-4" placeholder="Search by course  name, id.." area-label="search cources" >
+  <button class="btn btn-outline-success px-4 me-3 rounded " type="submit">Search</button>
+       <button class="btn  btn-outline-secondary px-4 rounded" type="button">Reset</button>
+</form>
+  -->
+
+
+            <form method="GET" action="{{ url_for('admin.courses') }}"
+              class="input-group mb-3 d-flex flex-column flex-md-row">
+              <input type="search" name="q" value="{{ q or '' }}" class="form-control text-muted me-4"
+                placeholder="Search by course name, id.." aria-label="search courses">
+              <button class="btn btn-outline-success px-4 me-3 rounded" type="submit">Search</button>
+              <a href="{{ url_for('admin.courses') }}" class="btn btn-outline-secondary px-4 rounded">Reset</a>
+            </form>
+
+
+          </div>
+          <div class="row mt-3">
+            <div class="col-12">
+              <div class="table-card ">
+
+                <div class="table-responsive">
+                  <table class="table">
+                    <thead style="vertical-align: middle; text-align: center;">
+                      <tr>
+
+                        <th>Course Code</th>
+                        <th>Course Name</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for item in all_courses %}
+                      <tr>
+
+                        <td>{{item.course_id}}</td>
+                        <td>{{item.course_name}}</td>
+                        <td>{{item.description}}</td>
+                        <td>{{item.status}}</td>
+                        <td>
+
+                          <div class="d-flex flex-row pt-1 justify-content-center"
+                            style="vertical-align: middle; text-align: center;">
+
+                            <a href="{{ url_for('admin.edit_course', course_id=item.course_id) }}"
+                              class="btn btn-outline-success px-4 me-3 rounded">
+                              Edit
+                            </a>
+
+                            <!-- Delete form wraps ONLY the Delete button -->
+                            <form action="{{ url_for('admin.delete_course',  course_id=item.course_id) }}" method="POST"
+                              onsubmit="return confirm('Are you sure you want to delete this course?');">
+                              <button class="btn btn-outline-danger px-4 rounded" type="submit">Delete</button>
+                            </form>
+
+                          </div>
+
+                        </td>
+                      </tr>
+                      {% else %}
+                      <tr>
+                        <td colspan="6" class="text-center  py-4">No courses yet</td>
+                      </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+
+
+    </div>
+  </div>
+  <footer class=" mt-auto text-center bg-secondary p-3  ">
+    <p class="mb-0 fs-6">&copy; 2026 TestTrack — Exam Management Application</p>
+  </footer>
+
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+<!-- <script>
+const elem = document.querySelector(".login_popup");
+
+const logout_btn = document.querySelector(".btn-logout");
+
+logout_btn.addEventListener("click",function (e){
+  e.preventDefault();
+  elem.style.padding = "20px";
+  elem.style.backgroundColor = "red";
+  elem.style.color = "white";
+  e.preventDefault();
+  elem.innerText="Log Out is processing";
+});
+
+    
+  </script> -->
+
+</html>
