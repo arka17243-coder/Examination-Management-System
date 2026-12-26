@@ -6,7 +6,6 @@ import os
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
-# Use /tmp/instance on Vercel (writable), local instance/ folder on your PC
 if os.environ.get("VERCEL"):
     INSTANCE_DIR = "/tmp/instance"
 else:
@@ -18,7 +17,18 @@ app = Flask(__name__, instance_path=INSTANCE_DIR)
 
 # Config
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "exam-secret-key-2026")
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + os.path.join(INSTANCE_DIR, "ems.db")
+
+# Use Vercel Postgres (Neon) if available, otherwise local SQLite
+database_url = os.environ.get("POSTGRES_URL") or os.environ.get("DATABASE_URL")
+if database_url:
+    if database_url.startswith("postgres://"):
+        database_url = database_url.replace("postgres://", "postgresql://", 1)
+    app.config["SQLALCHEMY_DATABASE_URI"] = database_url
+    # Prevents dropped connections in Vercel serverless functions
+    app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {"pool_pre_ping": True}
+else:
+    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///" + os.path.join(INSTANCE_DIR, "ems.db")
+
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 # ── Database ─────────────────────────────────────────────────────────
@@ -45,9 +55,6 @@ app.register_blueprint(auth_bp)
 app.register_blueprint(admin_bp)
 app.register_blueprint(examiner_bp)
 app.register_blueprint(student_bp)
-# app.register_blueprint(api_bp)
-
-# ── Global before-request ────────────────────────────────────────────
 
 # ── Run ──────────────────────────────────────────────────────────────
 if __name__ == "__main__":
