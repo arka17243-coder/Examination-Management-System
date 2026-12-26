@@ -22,7 +22,9 @@ app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "exam-secret-key-2026")
 database_url = os.environ.get("POSTGRES_URL") or os.environ.get("DATABASE_URL")
 if database_url:
     if database_url.startswith("postgres://"):
-        database_url = database_url.replace("postgres://", "postgresql://", 1)
+        database_url = database_url.replace("postgres://", "postgresql+psycopg://", 1)
+    elif database_url.startswith("postgresql://"):
+        database_url = database_url.replace("postgresql://", "postgresql+psycopg://", 1)
     app.config["SQLALCHEMY_DATABASE_URI"] = database_url
     # Prevents dropped connections in Vercel serverless functions
     app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {"pool_pre_ping": True}
@@ -55,6 +57,9 @@ app.register_blueprint(auth_bp)
 app.register_blueprint(admin_bp)
 app.register_blueprint(examiner_bp)
 app.register_blueprint(student_bp)
+# app.register_blueprint(api_bp)
+
+# ── Global before-request ────────────────────────────────────────────
 
 # ── Run ──────────────────────────────────────────────────────────────
 if __name__ == "__main__":
